@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrale Drivers Bayonne — Chauffeur privé</title>
+<meta name="claude:search" content="Site vitrine d'une centrale de chauffeurs privés (VTC) à Bayonne, Anglet, Biarritz et sur la côte basque. Formulaire de réservation en haut de page, calculateur de prix interactif, tarifs au kilomètre, contact WhatsApp. Fond clair chaud avec accents rouge basque.">
+<meta name="description" content="Chauffeur privé à Bayonne, Anglet et Biarritz : aéroport de Biarritz, gares, côte basque. Prix estimé à l'avance, réservation en 1 minute par WhatsApp.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F8F9; --bg-2:#EAF0F3; --card:#FFFFFF; --line:#D9E2E8; --field:#F6F8F9;
+    --ink:#14232C; --soft:#566770; --main:#2F6E8E; --main-d:#255A75; --on-main:#FFFFFF; --main-soft:rgba(47,110,142,.10); --main-line:rgba(47,110,142,.35);
+    --ok:#2F8F6B; --head:rgba(246,248,249,.92); --glow:rgba(47,110,142,.10); --shadow:0 18px 50px rgba(20,50,70,.12); --art-o:.5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:78px;overflow-x:hidden}
+  h1,h2,h3{font-family:'Barlow',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .brand{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:1rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-main{background:var(--main);color:var(--on-main)} .btn-main:hover{background:var(--main-d)}
+  .btn-line{border-color:var(--line);color:var(--ink);background:transparent} .btn-line:hover{background:var(--bg-2)}
+  header{position:sticky;top:0;z-index:40;background:var(--head);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-size:1.5rem;color:var(--ink);display:flex;align-items:center;gap:8px;text-transform:uppercase}
+  .brand b{color:var(--main);font-weight:800}
+  .brand svg{width:22px;height:18px;flex:none}
+  .brand span{white-space:nowrap}
+  @media(max-width:520px){.brand{font-size:1.25rem}.city-tag{display:none}}
+  .city-tag{font-family:'Barlow',sans-serif;font-style:normal;font-weight:600;font-size:.7rem;letter-spacing:.14em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--soft);margin-left:6px}
+  nav a.l{margin-right:22px;color:var(--soft);font-size:.95rem;display:none}
+  nav a.l:hover{color:var(--ink)}
+  nav .btn{padding:10px 18px;font-size:.95rem}
+
+  .hero{position:relative;padding:22px 0 54px;background:radial-gradient(900px 420px at 88% -8%,var(--glow),transparent 62%)}
+  .hero-art{position:absolute;inset:0;pointer-events:none;opacity:var(--art-o);overflow:hidden}
+  .hero-art svg{position:absolute;right:-60px;top:20px;width:min(900px,120vw);height:auto}
+  .hero-grid{position:relative;display:grid;gap:22px}
+  .hero-top{order:1} .form-card{order:2} .hero-more{order:3}
+  .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--main);font-weight:600;margin-bottom:12px}
+  h1{font-size:clamp(2rem,7vw,3.6rem);color:var(--ink);font-weight:700}
+  h1 em{color:var(--main);font-style:inherit}
+  .lead{margin-top:12px;color:var(--soft);font-size:1.06rem;max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--soft);background:var(--bg-2)}
+  .chip::before{content:"✓ ";color:var(--ok)}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);scroll-margin-top:80px}
+  .form-card h2{font-size:1.4rem;margin-bottom:4px}
+  .form-card .sub{color:var(--soft);font-size:.9rem;margin-bottom:16px}
+  .f{margin-bottom:12px} .f label{display:block;font-size:.8rem;color:var(--soft);margin-bottom:5px}
+  .f input,.f select{width:100%;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-family:inherit;font-size:1rem;min-height:48px}
+  .f input:focus,.f select:focus{outline:2px solid var(--main);outline-offset:1px;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form-card .btn{width:100%;margin-top:6px}
+  .alt{display:flex;gap:10px;margin-top:10px}
+  .alt .btn{margin-top:0;padding:12px 10px;font-size:.92rem}
+  .note{font-size:.78rem;color:var(--soft);margin-top:12px;text-align:center}
+  #wa-open{display:none;margin-top:10px}
+
+  section{padding:56px 0}
+  .alt-bg{background:var(--bg-2);border-block:1px solid var(--line)}
+  .head{margin-bottom:28px;max-width:60ch}
+  .head h2{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--ink)}
+  .head p{margin-top:10px;color:var(--soft)}
+  .grid3{display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:1.2rem;margin-bottom:6px;color:var(--ink)}
+  .card p{color:var(--soft);font-size:.96rem}
+  .tag{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--main);font-weight:600;margin-bottom:8px}
+  .ico{width:46px;height:46px;border-radius:14px;background:var(--main-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .ico svg{width:24px;height:24px;stroke:var(--main);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .why{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .why .card{padding:18px}
+  .why h3{font-size:1.02rem}
+  .why p{font-size:.88rem}
+
+  /* calculateur */
+  .calc{display:grid;gap:20px}
+  .calc-box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+  .seg{display:flex;gap:6px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--soft);font-family:inherit;font-weight:600;font-size:.95rem;padding:10px 6px;border-radius:9px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--main);color:var(--on-main)}
+  .km-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;color:var(--soft);font-size:.9rem}
+  .km-row b{font-weight:700;font-size:1.6rem;color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--main);height:36px}
+  .price{font-weight:700;letter-spacing:-.03em;font-size:3.6rem;line-height:1;color:var(--main);margin:10px 0 2px}
+  .price small{font-size:1.2rem;color:var(--soft);font-weight:600;letter-spacing:0}
+  .calc-side p{color:var(--soft);margin-top:10px}
+  .calc-side ul{list-style:none;margin-top:14px;display:grid;gap:8px;color:var(--soft);font-size:.95rem}
+  .calc-side li::before{content:"✓ ";color:var(--ok)}
+
+  .rates{display:grid;gap:14px}
+  .rate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .rate .big{font-weight:700;letter-spacing:-.02em;font-size:2.5rem;color:var(--ink);line-height:1}
+  .rate .big small{font-size:1.1rem;color:var(--soft);font-weight:600;font-style:normal}
+  .rate .lab{color:var(--main);font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .rate p{color:var(--soft);font-size:.9rem;margin-top:8px}
+  .tbl{width:100%;border-collapse:collapse;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.98rem}
+  .tbl th{background:var(--bg-2);color:var(--soft);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:not(:first-child){font-weight:600;color:var(--ink)}
+  .fine{margin-top:14px;font-size:.84rem;color:var(--soft)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{font-size:.85rem;border:1px solid var(--line);background:var(--bg-2);padding:7px 12px;border-radius:999px;color:var(--ink)}
+
+  .zones ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .zones li{font-size:.88rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .zones li::before{content:"● ";color:var(--main);font-size:.6rem;vertical-align:middle}
+
+  .steps{display:grid;gap:18px}
+  .step{padding-left:58px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--main);color:var(--on-main);font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+  .steps{counter-reset:s}
+  .step h3{font-size:1.15rem;color:var(--ink);margin-bottom:4px} .step p{color:var(--soft);font-size:.95rem}
+  .specs{font-size:.84rem;color:var(--soft);border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+  .biz{display:grid;gap:18px;background:linear-gradient(135deg,var(--main-soft),transparent);border:1px solid var(--main-line);border-radius:22px;padding:28px}
+  .biz h2{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--ink)}
+  .biz ul{list-style:none;margin-top:12px;display:grid;gap:8px;color:var(--soft)} .biz li::before{content:"— ";color:var(--main)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::after{content:"+";color:var(--main);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--soft);margin-top:10px;font-size:.96rem}
+  .cta-final{text-align:center;padding:70px 0}
+  .cta-final h2{font-size:clamp(1.9rem,6vw,3rem);color:var(--ink);max-width:16ch;margin:0 auto 18px}
+  footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--soft);font-size:.9rem}
+  .fgrid{display:grid;gap:22px;margin-bottom:24px}
+  footer h4{color:var(--ink);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  footer a{display:block;margin-bottom:6px} footer a:hover{color:var(--ink)}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--head);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px}
+  .bar .btn{flex:1;padding:13px 10px}
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+  .js .rv.in{opacity:1;transform:none}
+  @media(min-width:760px){
+    nav a.l{display:inline}
+    .hero{padding:56px 0 80px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:0 48px;align-items:start;grid-template-areas:"top form" "more form";grid-template-rows:auto 1fr}
+    .hero-top{grid-area:top} .hero-more{grid-area:more;align-self:start} .form-card{grid-area:form;position:sticky;top:84px}
+    .grid3,.steps{grid-template-columns:repeat(3,1fr)}
+    .why{grid-template-columns:repeat(4,1fr)}
+    .rates{grid-template-columns:repeat(3,1fr)}
+    .calc{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+    .fgrid{grid-template-columns:1.4fr 1fr 1fr}
+    .biz{grid-template-columns:1.3fr .7fr;align-items:center;padding:40px}
+    .bar{display:none} body{padding-bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+
+  .f{position:relative}
+  .sugg{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:4px;box-shadow:var(--shadow);list-style:none;max-height:260px;overflow:auto;display:none}
+  .sugg li{padding:11px 12px;font-size:.95rem;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.3}
+  .sugg li:last-child{border-bottom:0}
+  .sugg li small{display:block;color:var(--soft);font-size:.8rem}
+  .sugg li:hover,.sugg li.on{background:var(--bg-2)}
+  .est{display:none;margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:var(--main-soft);border:1px solid var(--main-line);color:var(--ink);font-size:.95rem}
+  .est b{font-size:1.35rem;color:var(--main)}
+  .est small{display:block;color:var(--soft);font-size:.78rem;margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Centrale Drivers Bayonne">
+      <svg viewBox="0 0 22 18" fill="none" stroke="#2F6E8E" stroke-width="2.4" stroke-linecap="round"><path d="M2 3h14M0 9h18M4 15h12"/></svg>
+      <span>Centrale <b>Drivers</b></span><span class="city-tag">BAYONNE</span>
+    </a>
+    <nav>
+      <a class="l" href="#zones">Zones</a>
+      <a class="btn btn-main" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding-top:22px">
+    <div class="wrap hero-grid">
+      <div class="hero-top">
+        <div class="eyebrow">Chauffeurs privés · Bayonne, Anglet, Biarritz</div>
+        <h1>Votre chauffeur privé sur la côte basque, <em>prix annoncé d'avance.</em></h1>
+        <p class="lead">Aéroport de Biarritz, gares, restaurants, soirées ou longs trajets. Dites-nous où vous allez : nous vous donnons le tarif avant de partir et un chauffeur vient vous chercher.</p>
+      </div>
+      <form class="form-card" id="reserver" autocomplete="on">
+        <h2>Réserver un trajet</h2>
+        <p class="sub">1 minute. Nous confirmons le prix et le chauffeur par WhatsApp.</p>
+        <div class="f"><label for="depart">Départ</label><input type="text" id="depart" placeholder="Adresse, gare, aéroport…" required></div>
+        <div class="f"><label for="arrivee">Arrivée</label><input type="text" id="arrivee" placeholder="Adresse, gare, aéroport…" required></div>
+        <div class="row2">
+          <div class="f"><label for="date">Date</label><input type="date" id="date" required></div>
+          <div class="f"><label for="heure">Heure</label><input type="time" id="heure" required></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="pax">Passagers</label><input type="number" id="pax" min="1" max="7" value="1" required></div>
+          <div class="f"><label for="gamme">Véhicule</label><select id="gamme"><option>Berline</option><option>XL</option><option>Van</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom" autocomplete="name" required></div>
+          <div class="f"><label for="tel">Téléphone</label><input type="tel" id="tel" placeholder="06 12 34 56 78" autocomplete="tel" required></div>
+        </div>
+        <div class="f"><label for="note">Précision (siège enfant, bagages, n° de vol…)</label><input type="text" id="note" placeholder="Facultatif"></div>
+        <div id="est" class="est" aria-live="polite"></div>
+        <button type="submit" class="btn btn-main">Envoyer ma demande sur WhatsApp</button>
+        <a id="wa-open" class="btn btn-line" target="_blank" rel="noopener" href="#">Ouvrir WhatsApp</a>
+        <div class="alt">
+          <a class="btn btn-line" href="tel:+33788663910">📞 Appeler</a>
+          <a class="btn btn-line" id="mail-open" href="mailto:centrale.drivers@gmail.com">✉ E-mail</a>
+        </div>
+        <p class="note">Aucun paiement en ligne. Le prix est confirmé par le chauffeur.</p>
+      </form>
+      <div class="hero-more">
+        <div class="chips"><span class="chip">Prix estimé avant la course</span><span class="chip">Réponse rapide sur WhatsApp</span><span class="chip">7j/7, de 4h à 23h</span></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="zones" style="padding:40px 0">
+    <div class="wrap zones rv"><div class="tag">Zone desservie</div><h3 style="font-size:1.3rem;color:var(--ink)">Bayonne, Anglet, Biarritz et alentours</h3><ul><li>Bayonne</li><li>Anglet</li><li>Biarritz</li><li>Bidart</li><li>Saint-Jean-de-Luz</li><li>Aéroport de Biarritz</li><li>Gare de Bayonne</li></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between">
+    <div><b style="color:var(--ink)">Centrale Drivers Bayonne</b><br>07 88 66 39 10 · centrale.drivers@gmail.com<br>Tous les jours, 4h – 23h</div>
+    <div>© 2026 · Licence VTC n° EVTC031230072</div>
+  </div>
+</footer>
+<div class="bar"><a class="btn btn-line" href="tel:+33788663910">📞 Appeler</a><a class="btn btn-main" href="#reserver">Réserver</a></div>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "Centrale Drivers Bayonne", "telephone": "+33788663910", "email": "centrale.drivers@gmail.com", "areaServed": ["Bayonne", "Anglet", "Biarritz", "Bidart", "Saint-Jean-de-Luz"], "description": "Chauffeur privé à Bayonne, Anglet et Biarritz : aéroport de Biarritz, gares, côte basque. Prix estimé à l'avance, réservation en 1 minute par WhatsApp."}</script>
+<script>
+  document.documentElement.classList.add('js');
+  (function(){
+    // suggestions d'adresses (Photon / OpenStreetMap, gratuit)
+    function label(p){var a=[];var street=((p.housenumber?p.housenumber+' ':'')+(p.street||'')).trim();
+      var main=p.name&&p.name!==p.street?p.name:(street||p.name||'');
+      var rest=[];if(street&&main!==street)rest.push(street);var c=[p.postcode,p.city||p.town||p.village||p.county].filter(Boolean).join(' ');if(c)rest.push(c);
+      return {main:main||c,sub:rest.join(', ')};}
+    function attach(id){
+      var inp=document.getElementById(id),box=inp.parentNode,ul=document.createElement('ul');ul.className='sugg';ul.setAttribute('role','listbox');box.appendChild(ul);
+      inp.setAttribute('autocomplete','off');var t=null,ctl=null,last='';
+      function hide(){ul.style.display='none';}
+      function pick(txt,c){inp.value=txt;inp.dataset.pick=txt;if(c){inp.dataset.lon=c[0];inp.dataset.lat=c[1];}hide();inp.dispatchEvent(new Event('input',{bubbles:true}));estimate();}
+      inp.addEventListener('input',function(){if(inp.dataset.pick&&inp.value!==inp.dataset.pick){delete inp.dataset.pick;delete inp.dataset.lat;delete inp.dataset.lon;estimate();}var q=inp.value.trim();clearTimeout(t);if(q.length<3||q===last){if(q.length<3)hide();return;}
+        t=setTimeout(function(){if(ctl)ctl.abort();ctl=('AbortController' in window)?new AbortController():null;
+          fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lat=43.4929&lon=-1.4748&limit=6&lang=fr',ctl?{signal:ctl.signal}:{})
+          .then(function(r){return r.json();}).then(function(j){last=q;ul.innerHTML='';var seen={};
+            (j.features||[]).forEach(function(f){var p=f.properties||{};if(p.countrycode&&p.countrycode!=='FR'&&p.countrycode!=='ES')return;var l=label(p);if(!l.main)return;var full=l.sub?l.main+', '+l.sub:l.main;if(seen[full])return;seen[full]=1;
+              var li=document.createElement('li');li.setAttribute('role','option');li.textContent=l.main;if(l.sub){var sm=document.createElement('small');sm.textContent=l.sub;li.appendChild(sm);}
+              var co=(f.geometry&&f.geometry.coordinates)||null;li.addEventListener('pointerdown',function(e){e.preventDefault();pick(full,co);});ul.appendChild(li);});
+            ul.style.display=ul.children.length?'block':'none';}).catch(function(){});},300);});
+      inp.addEventListener('blur',function(){setTimeout(hide,150);});
+      inp.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+    }
+    var RATE={base:10,day:2.5,night:3};var estTxt='';var estSeq=0;
+    function fm(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2});}
+    function estimate(){var d=document.getElementById('depart'),a=document.getElementById('arrivee'),box=document.getElementById('est');
+      estTxt='';if(!(d.dataset.lat&&a.dataset.lat)){box.style.display='none';return;}
+      var seq=++estSeq;box.style.display='block';box.innerHTML='Calcul du prix…';
+      fetch('https://router.project-osrm.org/route/v1/driving/'+d.dataset.lon+','+d.dataset.lat+';'+a.dataset.lon+','+a.dataset.lat+'?overview=false')
+      .then(function(r){return r.json();}).then(function(j){if(seq!==estSeq)return;var m=j.routes&&j.routes[0];if(!m){box.style.display='none';return;}
+        var km=m.distance/1000;var h=document.getElementById('heure').value;var hr=h?parseInt(h.slice(0,2),10):12;var night=(hr>=19||hr<7);
+        var g=document.getElementById('gamme').value;var mult=g==='XL'?1.2:(g==='Van'?1.4:1);
+        var ride=RATE.base+km*(night?RATE.night:RATE.day);var tot=ride*mult;var lo=Math.floor(tot*0.9),hi=Math.ceil(tot);
+        estTxt=lo+' à '+hi+' € ('+fm(Math.round(km*10)/10)+' km)';
+        box.innerHTML='Prix estimé : <b>'+lo+' – '+hi+' €</b><small>'+fm(Math.round(km*10)/10)+' km · '+(night?'tarif de nuit':'tarif de jour')+' · confirmé par le chauffeur</small>';})
+      .catch(function(){if(seq===estSeq)box.style.display='none';});}
+    ['heure','gamme'].forEach(function(i){document.getElementById(i).addEventListener('change',estimate);});
+    attach('depart');attach('arrivee');
+    // formulaire -> WhatsApp
+    var f=document.getElementById('reserver');
+    try{document.getElementById('date').min=new Date().toISOString().slice(0,10);}catch(e){}
+    function msg(){var g=function(i){return document.getElementById(i).value.trim();};var note=g('note');
+      return 'Bonjour, je souhaite réserver un trajet :\nZone : Bayonne / côte basque\nDépart : '+g('depart')+'\nArrivée : '+g('arrivee')+'\nDate : '+g('date')+'\nHeure : '+g('heure')+'\nPassagers : '+g('pax')+'\nVéhicule : '+g('gamme')+(estTxt?'\nPrix estimé : '+estTxt:'')+(note?'\nPrécision : '+note:'')+'\nNom : '+g('nom')+'\nTéléphone : '+g('tel');}
+    function links(){var m=msg();document.getElementById('wa-open').href='https://wa.me/33788663910?text='+encodeURIComponent(m);
+      document.getElementById('mail-open').href='mailto:centrale.drivers@gmail.com?subject='+encodeURIComponent('Demande de réservation — Centrale Drivers Bayonne')+'&body='+encodeURIComponent(m);}
+    f.addEventListener('input',links);
+    f.addEventListener('submit',function(e){e.preventDefault();links();var a=document.getElementById('wa-open');a.style.display='flex';var w=null;try{w=window.open(a.href,'_blank');}catch(x){}if(!w){a.focus();}});
+    links();
+    // apparition douce
+    var els=document.querySelectorAll('.rv');
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}
+    else{els.forEach(function(e){e.classList.add('in');});}
+  })();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
